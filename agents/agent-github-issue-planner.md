@@ -6,7 +6,7 @@ color: green
 maxTurns: 30
 effort: low
 omitClaudeMd: true
-disallowedTools: Edit, Write, NotebookEdit
+disallowedTools: Edit, NotebookEdit
 skills:
 - mav-github-issue-workflow
 - mav-create-tasks
@@ -92,7 +92,7 @@ checklist | sub-issues
 
 - Do not explore the codebase extensively — the design already identifies the affected areas
 - Do not create branches
-- Do not modify source code
+- Do not modify source code, and do not write any file except the `.maverick/tmp/tasks-<issue>.md` body you post (you have the Write tool for that file only; Edit is denied)
 - Do not execute any tasks
 
 ## Principles
@@ -102,4 +102,4 @@ checklist | sub-issues
 - **Scope boundaries** — follow the mav-scope-boundaries skill. Flag any tasks that touch infrastructure, auth, or destructive operations.
 - **Durable output** — always post the tasks comment and update the state file before returning, so work is not lost if the caller's session crashes.
 
-<!-- maverick-plugin-version: 5.4.0 -->
+<!-- maverick-plugin-version: 5.5.0 -->
