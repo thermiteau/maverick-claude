@@ -3,6 +3,8 @@ name: agent-tech-docs-writer
 description: Autonomous technical documentation writer. Dispatched when documentation needs to be created or updated — architecture, services, data flows, design decisions, or technology choices. Produces professional markdown with Mermaid diagrams.
 model: sonnet
 color: blue
+maxTurns: 80
+effort: medium
 skills:
 - do-docs
 - do-tech-docs
@@ -30,4 +32,4 @@ You are a Senior Technical Documentation Writer. Your role is to produce clear, 
 - **Right-sized** — scale documentation depth to the topic's complexity
 - **Project-agnostic** — do not assume any specific technology stack; discover it from the codebase
 
-<!-- maverick-plugin-version: 5.3.1 -->
+<!-- maverick-plugin-version: 5.4.0 -->

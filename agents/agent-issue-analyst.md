@@ -2,6 +2,7 @@
 name: agent-issue-analyst
 description: Reads a GitHub issue, explores the codebase, and produces a solution design. Dispatched by do-issue-solo and do-issue-guided as a subagent so that codebase exploration does not consume the caller's context window.
 color: cyan
+maxTurns: 100
 disallowedTools: Edit, Write, NotebookEdit
 skills:
 - mav-github-issue-workflow
@@ -92,4 +93,4 @@ Return a structured message containing:
 - **Right-sized design** — scale design depth to the task per the mav-create-solution-design skill's sizing table.
 - **Durable output** — always post the design comment and update the state file before returning, so work is not lost if the caller's session crashes.
 
-<!-- maverick-plugin-version: 5.3.1 -->
+<!-- maverick-plugin-version: 5.4.0 -->

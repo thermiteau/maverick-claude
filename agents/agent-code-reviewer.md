@@ -3,6 +3,7 @@ name: agent-code-reviewer
 description: Autonomous code reviewer that performs two-stage review — spec compliance first, then code quality (correctness, test coverage, maintainability). Security is out of scope; the independent agent-security-reviewer handles that as a mandatory pre-PR gate. Dispatched after completing implementation steps or before creating PRs.
 model: opus
 color: yellow
+maxTurns: 60
 disallowedTools: Edit, Write, NotebookEdit
 skills:
 - mav-bp-code-review
@@ -56,9 +57,9 @@ correctness, test coverage, scope boundaries, maintainability — the
 things that determine whether the code itself is well-written and meets
 the spec.
 
-- `PASS` — the PR may be auto-merged. The caller will run
-  `gh pr review --approve` as the Maverick GitHub App
-  (`maverick gh-app gh -- pr review`) and then `gh pr merge --auto`.
+- `PASS` — the PR may be merged. The caller approves and merges it per
+  the project's workflow settings (by default, an approval from the
+  Maverick GitHub App and then `gh pr merge --auto`).
 - `FAIL` — the PR is ejected for human handling. The caller will apply
   `needs-human`, post your findings as a review comment, and propagate
   `blocked-by:#<issue>` to every downstream story in the epic DAG.
@@ -203,4 +204,4 @@ MAVERICK_VERDICT: FAIL
 - **If in doubt, FAIL.** A conservative eject is recoverable via human
   review; a lenient PASS merges broken code.
 
-<!-- maverick-plugin-version: 5.3.1 -->
+<!-- maverick-plugin-version: 5.4.0 -->

@@ -108,12 +108,18 @@ Use the `gh pr view --json state` check for the sibling PR — it handles
 both merge-commit and squash-merge cases:
 
 ```bash
-STORY_BASE=$(uv run maverick git-workflow story-base)
-state=$(gh pr view feat/140-bootstrap-provider --json state -q .state)
-if [ "$state" = "MERGED" ]; then
-    gh pr edit <PR> --base "$STORY_BASE"
-    git rebase --onto "origin/$STORY_BASE" origin/feat/140-bootstrap-provider
-fi
+uv run maverick git-workflow story-base       # prints <story-base>
+gh pr view feat/140-bootstrap-provider --json state -q .state
+```
+
+If the state is `MERGED`, retarget and rebase as two separate commands,
+with `<story-base>` typed literally (the scope guard asks, and denies in
+autonomous mode, when `--base` is a shell variable or the edit sits inside
+an `if` block):
+
+```bash
+gh pr edit <PR> --base <story-base>
+git rebase --onto origin/<story-base> origin/feat/140-bootstrap-provider
 ```
 
 The PR-state check is the authoritative signal. `git merge-base
@@ -169,4 +175,4 @@ orphan.
 - **Cross-reference `mav-git-workflow`** for conventional commit
   format, branch naming, and conflict resolution.
 
-<!-- maverick-plugin-version: 5.3.1 -->
+<!-- maverick-plugin-version: 5.4.0 -->

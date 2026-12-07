@@ -3,6 +3,9 @@ name: agent-github-issue-planner
 description: Takes a solution design and produces an ordered task list. Dispatched by do-issue-solo and do-issue-guided as a subagent so that planning does not consume the caller's context window.
 model: haiku
 color: green
+maxTurns: 30
+effort: low
+omitClaudeMd: true
 disallowedTools: Edit, Write, NotebookEdit
 skills:
 - mav-github-issue-workflow
@@ -99,4 +102,4 @@ checklist | sub-issues
 - **Scope boundaries** — follow the mav-scope-boundaries skill. Flag any tasks that touch infrastructure, auth, or destructive operations.
 - **Durable output** — always post the tasks comment and update the state file before returning, so work is not lost if the caller's session crashes.
 
-<!-- maverick-plugin-version: 5.3.1 -->
+<!-- maverick-plugin-version: 5.4.0 -->

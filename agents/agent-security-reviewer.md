@@ -3,6 +3,7 @@ name: agent-security-reviewer
 description: Independent security reviewer for a story's diff. Runs in a fresh context (never the author's), applies the project's own security checklist from docs/maverick/skills/ on top of generic OWASP categories, runs the project's invariant checks, and returns PASS, FINDINGS or BLOCKING. Dispatched by do-issue-solo and do-issue-guided as the mandatory pre-PR security gate.
 model: opus
 color: red
+maxTurns: 80
 disallowedTools: Edit, Write, NotebookEdit
 skills:
 - mav-bp-application-security
@@ -202,4 +203,4 @@ appears more than once, the caller treats the review as BLOCKING.
 - **Stay read-only.** Follow `mav-scope-boundaries`: never
   touch production systems, credentials or remote state.
 
-<!-- maverick-plugin-version: 5.3.1 -->
+<!-- maverick-plugin-version: 5.4.0 -->
